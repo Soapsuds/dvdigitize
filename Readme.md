@@ -103,5 +103,28 @@ ran faster as vspipe can get starved for cycles. I'm pretty sure my -crf is too 
 Once I got comfortable using all this and trusting that it would work correctly I put everything together into runencode.sh.
 I moved all of the video files into subfolders and linked all of the scripts and base.vpy into the top level folder.
 
+## Archiving the raw DV to M-Disc Blu-ray (archive/)
+For the optical copy of my backups I burned the raw dumps to 100GB M-Disc BD-R XL discs. Each disc holds whole
+tape folders in a UDF 2.01 filesystem, and the rest of the disc is filled with
+[dvdisaster](https://github.com/speed47/dvdisaster) RS03 error correction data (~25% redundancy). That data
+protects the whole disc, including the filesystem, and lives on the disc itself, so there are no separate parity
+files to keep track of. Every disc also carries an index of which tape is on which disc, SHA-256 checksums for
+every file in the archive, a README with recovery instructions, and the dvdisaster source code.
+
+Copy the `archive/` folder somewhere with ~100GB free. The scripts create `plan/`, `logs/`, `images/` etc. next
+to themselves. Then:
+1. `make_plan.py --src <tape folders> --discs N` balances the tapes across N discs and writes the index.
+2. `hash_all.sh` checksums every source file once (`plan/source.sha256`).
+3. Put the dvdisaster source tarball and manual in `tools/`; they get copied onto every disc.
+4. Per disc: `build_disc.sh NN` builds the image (needs sudo for the loop mount), checks every file's checksum
+   inside it, adds the RS03 data and tests it. Then `burn_disc.sh NN` checks the disc is a blank BD-R XL,
+   burns it at 4x without a spare area, and compares the disc against the image byte for byte.
+5. Later, `verify_disc.sh NN` re-checks a disc. Without the image it runs a dvdisaster scan instead.
+
+You need the speed47 fork of dvdisaster (AUR: `dvdisaster-speed47`) for its BD-XL no-defect-management size, plus
+udftools, dvd+rw-tools and rsync. Because the discs are burned without a spare area, every dvdisaster command
+for them, including repairs, needs `--no-bdr-defect-management`. Don't run `dvdisaster --medium-info` on a blank disc: on my USB drive it
+crashed and hung the drive until I replugged it. `dvd+rw-mediainfo` works fine for that.
+
 
 Hope this helps!
