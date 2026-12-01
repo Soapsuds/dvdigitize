@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# AI GENERATED OUTPUT
 """Pack MiniDV tape folders onto BD-R XL discs and write the index files.
 
 Usage: make_plan.py [--discs 28] [--src DIR] [--out DIR]

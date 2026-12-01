@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# AI GENERATED OUTPUT
 # Verify a burned disc. Called by burn_disc.sh, or run on its own at any time.
 #
 # Usage: verify_disc.sh NN        env: DEV=/dev/sr0

@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# AI GENERATED OUTPUT
 # Burn images/discNN.udf to a blank BD-R XL (no spare area) and verify it.
 #
 # Usage: burn_disc.sh NN        env: DEV=/dev/sr0  SPEED=4

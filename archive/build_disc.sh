@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# AI GENERATED OUTPUT
 # Build one ready-to-burn BD-R XL image: UDF 2.01 filesystem + dvdisaster RS03 ECC.
 #
 # Usage: build_disc.sh NN

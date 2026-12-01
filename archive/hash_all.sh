@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# AI GENERATED OUTPUT
 # Checksum every file in the source archive once (symlinks are followed).
 # Output: plan/source.sha256 with paths relative to the MiniDV folder.
 set -euo pipefail

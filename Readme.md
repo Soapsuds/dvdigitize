@@ -103,7 +103,7 @@ ran faster as vspipe can get starved for cycles. I'm pretty sure my -crf is too 
 Once I got comfortable using all this and trusting that it would work correctly I put everything together into runencode.sh.
 I moved all of the video files into subfolders and linked all of the scripts and base.vpy into the top level folder.
 
-## Archiving the raw DV to M-Disc Blu-ray (archive/)
+## Archiving the raw DV to M-Disc Blu-ray (archive/) (Claude generated)
 For the optical copy of my backups I burned the raw dumps to 100GB M-Disc BD-R XL discs. Each disc holds whole
 tape folders in a UDF 2.01 filesystem, and the rest of the disc is filled with
 [dvdisaster](https://github.com/speed47/dvdisaster) RS03 error correction data (~25% redundancy). That data
